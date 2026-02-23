@@ -7,11 +7,11 @@
 <ul>
   <% @ebooks.each do |ebook| %>
     <li>
-      <p><%= ebook.title %></p>
+      <%= link_to ebook.title, ebook_path(ebook) %> by <%= ebook.author %> - <%= ebook.price %>
 
-      <% if logged_in? && current_user != ebook.owner %>
-        <% if ebook.purchases.exists?(user_id: current_user.id) %>
-          <%= link_to "Download", ebook.file_url %>
+      <% if logged_in? and not ebook.owned_by?(current_user) %>
+        <% if ebook.purchased_by?(current_user) %>
+          <%= link_to "Download", download_ebook_path(ebook) %>
         <% else %>
           <%= button_to "Purchase",
             purchases_path,

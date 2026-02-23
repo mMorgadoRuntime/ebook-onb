@@ -17,8 +17,9 @@ Rails.application.routes.draw do
   resources :users, only: [ :index, :show, :create, :update, :destroy, :new ]
   resources :purchases, only: [ :create ]
 
-  # add login view that uses the session controller
   get "login" => "sessions#new", as: :login
   post "login" => "sessions#create"
   get "logout" => "sessions#destroy", as: :logout
+
+  get "download/:id" => "ebooks#download", as: :download_ebook
 end

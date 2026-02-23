@@ -1,0 +1,27 @@
+<h1><%= @ebook.title %></h1>
+
+<p><strong>Author:</strong> <%= @ebook.author %></p>
+
+<p><strong>Description:</strong> <%= @ebook.description %></p>
+
+<p><strong>Price:</strong> <%= @ebook.price %></p>
+
+<% if logged_in? and not @ebook.owned_by?(current_user) %>
+  <% if @ebook.purchased_by?(current_user) %>
+    <%= link_to "Download", download_ebook_path(@ebook) %>
+  <% else %>
+    <%= button_to "Purchase",
+      purchases_path,
+      method: :post,
+      params: { purchase: { ebook_id: @ebook.id } }
+    %>
+  <% end %>
+<% end %>
+
+<% if @ebook.owned_by?(current_user) %>
+  <h1>Statistics</h1>
+
+  <p><strong>Total View:</strong> <%= @ebook.page_views %></p>
+  <p><strong>Total Purchases:</strong> <%= @total_purchases %></p>
+  <p><strong>Total Downloads:</strong> <%= @ebook.download_count %></p>
+<% end %>

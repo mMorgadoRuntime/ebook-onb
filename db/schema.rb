@@ -10,13 +10,15 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_19_112908) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_23_150419) do
   create_table "ebooks", force: :cascade do |t|
     t.string "author"
     t.datetime "created_at", null: false
     t.text "description"
+    t.integer "download_count", default: 0
     t.string "file_url"
     t.integer "owner_id", null: false
+    t.integer "page_views", default: 0
     t.decimal "price", precision: 10, scale: 2
     t.string "title"
     t.datetime "updated_at", null: false
