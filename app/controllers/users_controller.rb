@@ -16,14 +16,21 @@ class UsersController < ApplicationController
   end
 
   def create
-    @user = User.new(user_params)
-    @user.role = "buyer"
-    @user.password_updated_at = Time.current
+    ActiveRecord::Base.transaction do
+      @user = User.new(user_params)
+      @user.role = "buyer"
+      @user.password_updated_at = Time.current
 
-    if @user.save
-      redirect_to @user, notice: "User was successfully created."
-    else
-      render :new, status: :unprocessable_entity
+      if @user.save
+        Notification.new(
+          user_id: @user.id,
+          message: "Welcome to our ebook marketplace, #{@user.username}! Your account has been successfully created."
+        ).save
+
+        redirect_to @user, notice: "User was successfully created."
+      else
+        render :new, status: :unprocessable_entity
+      end
     end
   end
 
