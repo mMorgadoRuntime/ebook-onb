@@ -1,8 +1,8 @@
-<nav class="navbar">
-  <div class="navbar-left">
+<nav style="display: flex; justify-content: space-between; padding: 1rem; background-color: #f8f9fa;">
+  <div style="display: flex; gap: 1rem;">
     <%= link_to "Ebooks", ebooks_path, class: "navbar-item" %>
   </div>
-  <div class="navbar-right">
+  <div style="display: flex; gap: 1rem;">
     <% if logged_in? %>
       <%= link_to "Logout", logout_path, class: "navbar-item" %>
     <% else %>
