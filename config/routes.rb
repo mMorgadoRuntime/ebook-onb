@@ -13,8 +13,12 @@ Rails.application.routes.draw do
   # root "posts#index"
 
   root "ebooks#index"
+
+  get "users/edit_password" => "users#edit_password", as: :edit_password
+  patch "users/edit_password" => "users#change_password", as: :change_password
+
   resources :ebooks, only: [ :index, :show, :create, :update, :new ]
-  resources :users, only: [ :index, :show, :create, :update, :new ]
+  resources :users, only: [ :create, :update, :new ]
   resources :purchases, only: [ :create ]
 
   get "login" => "sessions#new", as: :login

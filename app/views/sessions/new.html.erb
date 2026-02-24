@@ -20,7 +20,13 @@
       <p><%= flash[:alert] %></p>
     <% end %>
   </div>
+
   <div>
+    <p>
     <%= link_to "Don't have an account? Sign up", new_user_path %>
+    </p>
+    <p>
+    <%= link_to "Forgot password? Reset.", edit_password_path  %>
+    </p>
   </div>
 <% end %>

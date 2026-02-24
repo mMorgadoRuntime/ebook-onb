@@ -1,5 +1,6 @@
 class UsersController < ApplicationController
   before_action :set_user, only: [ :edit, :update, :destroy ]
+  before_action :require_login, except: [ :new, :create, :edit_password, :change_password ]
 
   def index
     @users = User.all
@@ -7,12 +8,7 @@ class UsersController < ApplicationController
 
   def show
     user = User.find_by(id: session[:user_id])
-
-    if user
-      render json: user.to_json(include: { purchases: { include: :ebook } })
-    else
-      redirect_to root_path, alert: "You must be logged in to view your profile."
-    end
+    render json: user.to_json(include: { purchases: { include: :ebook } })
   end
 
   def new
@@ -41,10 +37,25 @@ class UsersController < ApplicationController
     end
   end
 
-  def destroy
-    @user.destroy
-    redirect_to users_url, notice: "User was successfully destroyed."
+  def edit_password
   end
+
+  def change_password
+    @user = User.find_by(username: params[:username])
+
+    unless @user
+      flash.now[:alert] = "User not found."
+      return render :edit_password, status: :unprocessable_entity
+    end
+
+    if @user.update(password: params[:new_password], password_confirmation: params[:new_password_confirmation])
+      redirect_to root_path, notice: "Password was successfully updated."
+    else
+      flash.now[:alert] = "Failed to update password. Please check the errors. #{ @user.errors.full_messages.join(", ") }"
+      render :edit_password, status: :unprocessable_entity
+    end
+  end
+
 
   private
 
