@@ -45,6 +45,13 @@ class UsersController < ApplicationController
     end
   end
 
+  def destroy
+      @user.enabled = false
+      @user.save
+
+      redirect_to root_path, notice: "User was successfully destroyed."
+  end
+
   def edit_password
   end
 
@@ -72,6 +79,6 @@ class UsersController < ApplicationController
   end
 
   def set_user
-    @user = User.find(params[:id])
+    @user = current_user
   end
 end
