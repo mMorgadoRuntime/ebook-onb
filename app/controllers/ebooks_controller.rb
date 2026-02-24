@@ -1,5 +1,5 @@
 class EbooksController < ApplicationController
-  before_action :find_ebook, only: [ :show, :download ]
+  before_action :find_ebook, only: [ :show, :download, :edit, :update ]
 
   def index
     @ebooks = Ebook.all
@@ -13,12 +13,25 @@ class EbooksController < ApplicationController
     @ebook = Ebook.new
   end
 
+  def edit
+  end
+
+  def update
+    if @ebook.update(ebook_params)
+      redirect_to @ebook, notice: "Ebook updated successfully."
+    else
+      flash.now[:alert] = "Failed to update ebook. Please check the errors."
+      render :edit
+    end
+  end
+
   def create
     ActiveRecord::Base.transaction do
       @ebook = Ebook.new(ebook_params)
       if @ebook.save
         @ebook.owner.role = "seller"
         @ebook.owner.save
+
         redirect_to root_path, notice: "Ebook created successfully."
       else
         flash.now[:alert] = "Failed to create ebook. Please check the errors."
@@ -36,7 +49,7 @@ class EbooksController < ApplicationController
     end
 
     @ebook.increment!(:download_count)
-    redirect_to @ebook.file_url, notice: "Ebook downloaded successfully."
+    redirect_to @ebook.file_url, notice: "Ebook downloaded successfully.", allow_other_host: true
   end
 
   private

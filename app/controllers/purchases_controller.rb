@@ -3,6 +3,11 @@ class PurchasesController < ApplicationController
     ActiveRecord::Base.transaction do
       @purchase = Purchase.new(purchase_params)
       if @purchase.save
+        Notification.new(
+          user_id: @purchase.ebook.owner_id,
+          message: "Your ebook '#{@purchase.ebook.title}' was purchased by #{current_user.username}. Your ebook now has #{@purchase.ebook.purchases.count} purchases and #{@purchase.ebook.page_views} page views."
+        ).save
+
         redirect_to root_path, notice: "Purchase successful."
       else
         flash.now[:alert] = "Failed to complete purchase. Please check the errors."

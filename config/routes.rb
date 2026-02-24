@@ -13,8 +13,8 @@ Rails.application.routes.draw do
   # root "posts#index"
 
   root "ebooks#index"
-  resources :ebooks, only: [ :index, :show, :create, :update, :destroy, :new ]
-  resources :users, only: [ :index, :show, :create, :update, :destroy, :new ]
+  resources :ebooks, only: [ :index, :show, :create, :update, :new ]
+  resources :users, only: [ :index, :show, :create, :update, :new ]
   resources :purchases, only: [ :create ]
 
   get "login" => "sessions#new", as: :login

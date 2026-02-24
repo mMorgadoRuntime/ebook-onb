@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_23_150419) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_23_162830) do
   create_table "ebooks", force: :cascade do |t|
     t.string "author"
     t.datetime "created_at", null: false
@@ -24,6 +24,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_23_150419) do
     t.datetime "updated_at", null: false
     t.string "workflow_status", default: "draft"
     t.index ["owner_id"], name: "index_ebooks_on_owner_id"
+  end
+
+  create_table "notifications", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "message"
+    t.datetime "updated_at", null: false
+    t.integer "user_id"
   end
 
   create_table "purchases", force: :cascade do |t|
