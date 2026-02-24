@@ -8,6 +8,8 @@ class User < ApplicationRecord
 
   validates :role, inclusion: { in: %w[buyer seller] }
 
+  has_one_attached :avatar
+
   has_many :purchases
   has_many :ebooks, through: :purchases
 end

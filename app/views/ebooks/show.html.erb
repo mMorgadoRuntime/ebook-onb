@@ -6,6 +6,13 @@
 
 <p><strong>Price:</strong> <%= @ebook.price %></p>
 
+<% if @ebook.cover.attached? %>
+  <p>
+  <strong>Cover</strong>
+  <%= image_tag @ebook.cover, alt: "Cover" %>
+  </p>
+<% end %>
+
 <% if logged_in? %>
   <% if @ebook.owned_by?(current_user) || @ebook.purchased_by?(current_user) %>
     <%= link_to "Download", download_ebook_path(@ebook) %>

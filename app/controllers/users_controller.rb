@@ -1,5 +1,5 @@
 class UsersController < ApplicationController
-  before_action :set_user, only: [ :edit, :update, :destroy ]
+  before_action :set_user, only: [ :edit, :update ]
   before_action :require_login, except: [ :new, :create, :edit_password, :change_password ]
 
   def index
@@ -27,7 +27,7 @@ class UsersController < ApplicationController
           message: "Welcome to our ebook marketplace, #{@user.username}! Your account has been successfully created."
         ).save
 
-        redirect_to @user, notice: "User was successfully created."
+        redirect_to root_path, notice: "User was successfully created."
       else
         render :new, status: :unprocessable_entity
       end
@@ -68,7 +68,7 @@ class UsersController < ApplicationController
   private
 
   def user_params
-    params.require(:user).permit(:username, :password, :pasword_confirmation, :role)
+    params.require(:user).permit(:username, :password, :pasword_confirmation, :role, :avatar)
   end
 
   def set_user

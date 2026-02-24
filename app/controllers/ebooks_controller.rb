@@ -59,7 +59,7 @@ class EbooksController < ApplicationController
   def ebook_params
     params
       .require(:ebook)
-      .permit(:title, :author, :price, :description, :file_url, :workflow_status)
+      .permit(:title, :author, :price, :description, :file_url, :workflow_status, :cover)
       .merge(owner_id: current_user.id)
   end
 

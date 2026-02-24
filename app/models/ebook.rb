@@ -7,6 +7,8 @@ class Ebook < ApplicationRecord
   has_many :purchases
   has_many :users, through: :purchases
 
+  has_one_attached :cover
+
   def owned_by?(user)
     owner_id == user&.id
   end
