@@ -1,25 +1,32 @@
 <h1>Ebooks</h1>
 
-<% if logged_in?  %>
+<% if logged_in? %>
   <%= link_to "New E-Book", new_ebook_path %>
 <% end %>
 
 <ul>
   <% @ebooks.each do |ebook| %>
     <li>
-      <%= link_to ebook.title, ebook_path(ebook) %> by <%= ebook.author %> - <%= ebook.price %>
+      <%= link_to ebook.title, ebook_path(ebook) %>
+      by
+      <%= ebook.author %>
+      -
+      <%= ebook.price %>
 
       <% if logged_in? %>
         <% if ebook.owned_by?(current_user) || ebook.purchased_by?(current_user) %>
           <%= link_to "Download", download_ebook_path(ebook) %>
         <% else %>
           <%= button_to "Purchase",
-            purchases_path,
-            method: :post,
-            params: { purchase: { ebook_id: ebook.id } }
-          %>
+          purchases_path,
+          method: :post,
+          params: {
+            purchase: {
+              ebook_id: ebook.id,
+            },
+          } %>
+        <% end %>
       <% end %>
-    <% end %>
     </li>
   <% end %>
 </ul>

@@ -1,33 +1,34 @@
 <h1>Sign Up</h1>
 
 <%= form_with model: @user, url: user_path, local: true do |form| %>
-    <div>
-        <%= form.label :avatar %><br>
-        <%= form.file_field :avatar %>
-    </div>
+  <div>
+    <%= form.label :avatar %><br>
+    <%= form.file_field :avatar %>
+  </div>
 
-    <div>
-        <%= form.label :username %><br>
-        <%= form.text_field :username %>
-    </div>
+  <div>
+    <%= form.label :username %><br>
+    <%= form.text_field :username %>
+  </div>
 
-    <div>
-        <%= form.label :password %><br>
-        <%= form.password_field :password %>
-    </div>
+  <div>
+    <%= form.label :password %><br>
+    <%= form.password_field :password %>
+  </div>
 
-    <div>
-        <%= form.submit "Create Account" %>
-    </div>
+  <div>
+    <%= form.submit "Create Account" %>
+  </div>
 
-    <div>
-        <% if @user.errors.any? %>
-            <h2><%= pluralize(@user.errors.count, "error") %> prohibited this user from being saved:</h2>
-            <ul>
-                <% @user.errors.full_messages.each do |message| %>
-                    <li><%= message %></li>
-                <% end %>
-            </ul>
+  <div>
+    <% if @user.errors.any? %>
+      <h2><%= pluralize(@user.errors.count, "error") %>
+        prohibited this user from being saved:</h2>
+      <ul>
+        <% @user.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
         <% end %>
-    </div>
+      </ul>
+    <% end %>
+  </div>
 <% end %>

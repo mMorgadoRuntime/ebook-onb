@@ -42,7 +42,8 @@
 
   <% if @ebook.errors.any? %>
     <div>
-      <h2><%= pluralize(@ebook.errors.count, "error") %> prohibited this ebook from being saved:</h2>
+      <h2><%= pluralize(@ebook.errors.count, "error") %>
+        prohibited this ebook from being saved:</h2>
 
       <ul>
         <% @ebook.errors.full_messages.each do |message| %>
