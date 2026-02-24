@@ -18,6 +18,7 @@ class UsersController < ApplicationController
   def create
     @user = User.new(user_params)
     @user.role = "buyer"
+    @user.password_updated_at = Time.current
 
     if @user.save
       redirect_to @user, notice: "User was successfully created."
@@ -48,7 +49,7 @@ class UsersController < ApplicationController
       return render :edit_password, status: :unprocessable_entity
     end
 
-    if @user.update(password: params[:new_password], password_confirmation: params[:new_password_confirmation])
+    if @user.update(password: params[:new_password], password_confirmation: params[:new_password_confirmation], password_updated_at: Time.current)
       redirect_to root_path, notice: "Password was successfully updated."
     else
       flash.now[:alert] = "Failed to update password. Please check the errors. #{ @user.errors.full_messages.join(", ") }"
