@@ -8,6 +8,7 @@ class EbooksController < ApplicationController
 
   def show
     @ebook.increment!(:page_views)
+    @total_purchases = @ebook.purchases.count
   end
 
   def new
