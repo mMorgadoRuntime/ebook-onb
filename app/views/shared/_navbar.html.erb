@@ -6,6 +6,7 @@
     <% if logged_in? %>
       <%= link_to "Logout", logout_path, class: "navbar-item" %>
 
+      <%= link_to "Account", edit_user_path, class: "navbar-item" %>
     <% if current_user.avatar.attached? %>
       <%= image_tag current_user.avatar, alt: "Avatar", style: "width: 30px; height: 30px; border-radius: 50%;" %>
     <% end %>

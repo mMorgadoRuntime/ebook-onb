@@ -2,15 +2,6 @@ class UsersController < ApplicationController
   before_action :set_user, only: [ :edit, :update ]
   before_action :require_login, except: [ :new, :create, :edit_password, :change_password ]
 
-  def index
-    @users = User.all
-  end
-
-  def show
-    user = User.find_by(id: session[:user_id])
-    render json: user.to_json(include: { purchases: { include: :ebook } })
-  end
-
   def new
     @user = User.new
   end

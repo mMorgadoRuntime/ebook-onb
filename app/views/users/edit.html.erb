@@ -1,0 +1,18 @@
+<h1>Edit Profile</h1>
+
+<%= form_with model: @user, local: true do |form| %>
+  <div>
+    <%= form.label :cover %><br>
+    <%= form.file_field :cover %>
+  </div>
+
+  <div>
+    <%= form.submit "Update Profile" %>
+  </div>
+
+  <div>
+    <% if flash[:alert] %>
+      <p><%= flash[:alert] %></p>
+    <% end %>
+  </div>
+<% end %>
