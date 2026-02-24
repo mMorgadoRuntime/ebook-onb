@@ -15,7 +15,4 @@ class SessionsController < ApplicationController
     session.delete(:user_id)
     redirect_to root_path, notice: "Logged out successfully."
   end
-
-  def new
-  end
 end

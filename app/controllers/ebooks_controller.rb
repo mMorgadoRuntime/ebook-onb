@@ -1,5 +1,6 @@
 class EbooksController < ApplicationController
   before_action :find_ebook, only: [ :show, :download, :edit, :update ]
+  before_action :require_login, except: [ :index, :show ]
 
   def index
     @ebooks = Ebook.all

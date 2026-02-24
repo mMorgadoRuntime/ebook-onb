@@ -1,4 +1,6 @@
 class PurchasesController < ApplicationController
+  before_action :require_login
+
   def create
     ActiveRecord::Base.transaction do
       @purchase = Purchase.new(purchase_params)
