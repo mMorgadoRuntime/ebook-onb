@@ -32,6 +32,11 @@
   </div>
 
   <div>
+    <%= form.label :tags %><br>
+    <%= form.text_field :tag_list, placeholder: "fantasy, sci-fi, horror" %>
+  </div>
+
+  <div>
     <%= form.label :cover %><br>
     <%= form.file_field :cover %>
   </div>
