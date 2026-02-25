@@ -3,7 +3,15 @@ class EbooksController < ApplicationController
   before_action :require_login, except: [ :index, :show ]
 
   def index
-    @ebooks = Ebook.all
+    @ebooks = Ebook.includes(:tags)
+
+    if params[:tags].present?
+      @ebooks = @ebooks.tagged_with_any(params[:tags].split(",").map(&:strip))
+    end
+
+    if params[:author].present?
+      @ebooks = @ebooks.with_author_any(params[:author].split(",").map(&:strip))
+    end
   end
 
   def show
@@ -19,11 +27,13 @@ class EbooksController < ApplicationController
   end
 
   def update
-    if @ebook.update(ebook_params)
-      redirect_to @ebook, notice: "Ebook updated successfully."
-    else
-      flash.now[:alert] = "Failed to update ebook. Please check the errors."
-      render :edit
+    ActiveRecord::Base.transaction do
+      if @ebook.update(ebook_params)
+        redirect_to @ebook, notice: "Ebook updated successfully."
+      else
+        flash.now[:alert] = "Failed to update ebook. Please check the errors."
+        render :edit
+      end
     end
   end
 
@@ -33,6 +43,7 @@ class EbooksController < ApplicationController
       if @ebook.save
         @ebook.owner.role = "seller"
         @ebook.owner.save
+
 
         redirect_to root_path, notice: "Ebook created successfully."
       else
@@ -59,7 +70,7 @@ class EbooksController < ApplicationController
   def ebook_params
     params
       .require(:ebook)
-      .permit(:title, :author, :price, :description, :file_url, :workflow_status, :cover)
+      .permit(:title, :author, :price, :description, :file_url, :workflow_status, :cover, :tag_list)
       .merge(owner_id: current_user.id)
   end
 

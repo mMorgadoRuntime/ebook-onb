@@ -4,9 +4,19 @@
   <%= link_to "New E-Book", new_ebook_path %>
 <% end %>
 
-<ul>
+<h2>Filter</h2>
+
+<%= form_with url: ebooks_path, method: :get, local:true do |f| %>
+  <%= text_field_tag :tags, params[:tags], placeholder: "fantasy, sci-fi" %>
+  <%= text_field_tag :author, params[:author], placeholder: "Author name" %>
+  <%= submit_tag "Filter", name: nil %>
+<% end %>
+
+<hr>
+
+<ul style="list-style-type: none; padding: 0;">
   <% @ebooks.each do |ebook| %>
-    <li>
+    <li style="margin-bottom: 20px;">
       <%= link_to ebook.title, ebook_path(ebook) %>
       by
       <%= ebook.author %>
